@@ -10,6 +10,7 @@
                 - [] insertAdmin()
             - [] gestion categ
                 - [] insertCategorie()
+                - [] getAllCategorie ()
         - [] pages
             - [] login
                 - [] login par defaut
