@@ -27,14 +27,9 @@ use flight\database\PdoWrapper;
    by Dick Williams, rjw1@tyrell.net
 */
 $ds = DIRECTORY_SEPARATOR;
-/*
- * This file is the equivalent of a typical bootstrap file. A bootstrap files 
- * job is to make sure that all the required services, plugins, connections, etc. 
- * are loaded and ready to go for every request made to the application.
- */
 
- // First autoload composer
-require(__DIR__ . $ds . '..' . $ds . 'vendor' . $ds . 'autoload.php');
+// First autoload composer
+require(__DIR__ . $ds . 'vendor' . $ds . 'autoload.php');
 // additionally if you download this and the Flight lib as a zip file and not a composer project, you could
 // comment the require above, and uncomment the line below and correct the path to your lib.
 // require(__DIR__ . $ds . '..' . $ds . 'path/to/flight/autoload.php');
@@ -44,7 +39,7 @@ require(__DIR__ . $ds . '..' . $ds . 'vendor' . $ds . 'autoload.php');
  * P.S. When you require a php file and that file returns an array, the array
  * will be returned by the require statement where you can assign it to a var.
  */
-$config_file_path = __DIR__. $ds . '..' . $ds . 'app/config/config.php';
+$config_file_path = __DIR__. $ds . 'app' . $ds . 'config' . $ds . 'config.php';
 if(file_exists($config_file_path) === false) {
 	Flight::halt(500, 'Config file not found. Please create a config.php file in the app/config directory to get started.');
 }
@@ -121,9 +116,14 @@ Flight::group('/api', function() {
 $dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
 Flight::register('db', PdoWrapper::class, [ $dsn, $config['database']['user'], $config['database']['password'] ]);
 
+/*
+ * Load routes
+ */
+require(__DIR__ . $ds . 'app' . $ds . 'config' . $ds . 'routes.php');
+
 // At this point, your app should have all the instructions it needs and it'll
 // "start" processing everything. This is where the magic happens.
-$app->start();
+Flight::start();
 /*
  .----..---.  .--.  .----.  .---.     .---. .-. .-.  .--.  .---.    .----. .-. .-..----. .----..-.  .-.
 { {__ {_   _}/ {} \ | {}  }{_   _}   {_   _}| {_} | / {} \{_   _}   | {}  }| { } || {}  }| {}  }\ \/ / 

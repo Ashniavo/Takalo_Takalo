@@ -48,8 +48,8 @@ class AuthController {
             $_SESSION['user'] = $user;
             $_SESSION['logged_in'] = true;
             
-            // Rediriger vers la page d'accueil ou le dashboard
-            $this->app->redirect('/');
+            // Rediriger vers la page de gestion des catégories
+            $this->app->redirect('/admin/categories');
         } else {
             $this->app->render('login', [
                 'title' => 'Connexion - Takalo Takalo',
