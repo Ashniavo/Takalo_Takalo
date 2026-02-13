@@ -116,6 +116,9 @@ Flight::group('/api', function() {
 $dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
 Flight::register('db', PdoWrapper::class, [ $dsn, $config['database']['user'], $config['database']['password'] ]);
 
+// Configuration du chemin des vues
+Flight::set('flight.views.path', __DIR__ . $ds . 'app' . $ds . 'views');
+
 /*
  * Load routes
  */

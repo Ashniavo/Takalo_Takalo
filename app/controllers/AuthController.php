@@ -49,7 +49,7 @@ class AuthController {
             $_SESSION['logged_in'] = true;
             
             // Rediriger vers la page de gestion des catégories
-            $this->app->redirect('/admin/categories');
+            $this->app->redirect('/admin/dashboard');
         } else {
             $this->app->render('login', [
                 'title' => 'Connexion - Takalo Takalo',

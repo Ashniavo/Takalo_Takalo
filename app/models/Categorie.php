@@ -21,7 +21,10 @@ class Categorie {
                 ORDER BY libelle ASC
             ");
             
-            return $categories ? $categories->toArray() : [];
+            // DEBUG temporaire
+            error_log("Categories brutes: " . print_r($categories, true));
+            
+            return $categories ;
             
         } catch (Exception $e) {
             error_log("Erreur récupération catégories: " . $e->getMessage());
@@ -41,7 +44,14 @@ class Categorie {
                 LIMIT 1
             ", [$id]);
             
-            return $categorie ? $categorie->toArray() : null;
+            if ($categorie) {
+                return [
+                    'id' => $categorie->id,
+                    'libelle' => $categorie->libelle
+                ];
+            }
+            
+            return null;
             
         } catch (Exception $e) {
             error_log("Erreur récupération catégorie: " . $e->getMessage());
@@ -122,7 +132,10 @@ class Categorie {
                 WHERE id_categorie = ?
             ", [$id]);
             
-            if ($objetsCount > 0) {
+            // Convertir en entier si c'est une Collection
+            $count = is_object($objetsCount) ? $objetsCount->getData() : $objetsCount;
+            
+            if ($count > 0) {
                 return false; // Ne pas supprimer si des objets sont liés
             }
             
